@@ -70,24 +70,9 @@ jobs:
           git push gitcode refs/remotes/origin/main:main \
             || echo "::warning::GitCode main 未更新（可能已有独立提交），gitee_sync 已同步"
 
+      # raw.gitcode.com 对外国 IP 回 403，所以从 runner 上验不了；
+      # 脚本改走 GitCode API 读回文件并校验签名（另见 scripts/gitee-sync/verify.py）。
       - name: Verify GitCode side
         env:
           GITCODE_TOKEN: ${{ secrets.GITCODE_API_TOKEN }}
-        run: |
-          FEED="https://raw.gitcode.com/introspectDaily/Strata/raw/gitee_sync/gitee-feed"
-          for f in strata-feed.json strata-feed.json.sig; do
-            code=$(curl -sS -o "$RUNNER_TEMP/$f" -w '%{http_code}' "$FEED/$f")
-            echo "$f → HTTP $code"
-            [ "$code" = "200" ] || { echo "::error::GitCode 上取不到 $f"; exit 1; }
-          done
-          python3 - <<'PY'
-          import json, os, sys
-          sys.path.insert(0, "terminal")
-          from strata_control import signing
-          payload = open(os.environ["RUNNER_TEMP"] + "/strata-feed.json", "rb").read()
-          sig = json.load(open(os.environ["RUNNER_TEMP"] + "/strata-feed.json.sig"))
-          keys = json.load(open("terminal/strata_control/update_keys.json"))
-          trusted = {e["key_id"]: __import__("base64").b64decode(e["public"]) for e in keys["keys"]}
-          print("GitCode 上的 feed 签名校验:", signing.verify_bytes(trusted, payload, sig))
-          sys.exit(0)
-          PY
+        run: python3 scripts/gitee-sync/verify.py

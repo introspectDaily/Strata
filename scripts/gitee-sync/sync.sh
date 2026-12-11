@@ -101,20 +101,29 @@ mirror_referenced() {  # $1 = feed 文件
   pairs="$(grep -oE 'https://github\.com/Niko1221/Strata/releases/download/[^"]+' "$feed" \
     | sed 's#^https://github\.com/Niko1221/Strata/releases/download/##' | sort -u)"
   [ -n "$pairs" ] || return 0
+  # One listing beats one POST+GET per asset: a feed names ~68 files across ~7 tags, and asking about each
+  # one separately cost ~136 API calls per run (and a create-release POST that always came back 409).
+  # The releases list already carries each release's assets, so read it once and decide locally.
+  curl -sS --retry 3 -f --config "$(curlrc "/repos/$GITCODE_OWNER/$GITCODE_REPO/releases?per_page=100")" > "$WORK/all-releases.json"
+  jq -r '.[] | .tag_name as $t | (.assets[]? | .name) as $n | "\($t)/\($n)"' "$WORK/all-releases.json" | sort -u > "$WORK/gc-have.txt"
+  jq -r '.[].tag_name' "$WORK/all-releases.json" | sort -u > "$WORK/gc-tags.txt"
+  echo ">> GitCode 现有 $(wc -l < "$WORK/gc-tags.txt") 个 release / $(wc -l < "$WORK/gc-have.txt") 个资产（一次列表查询）"
   while IFS= read -r pair; do
     [ -n "$pair" ] || continue
     tag="${pair%%/*}"; file="${pair#*/}"
     [ "$tag" = "$TAG" ] && continue
+    if grep -Fxq "$tag/$file" "$WORK/gc-have.txt"; then continue; fi
     echo ">> 镜像被引用资产 $tag/$file"
     ttag="$(urlencode "$tag")"
-    code="$(curl -sS --retry 3 --retry-all-errors --config "$(curlrc "/repos/$GITCODE_OWNER/$GITCODE_REPO/releases")" \
-      -o "$WORK/old-create-resp.json" -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
-      -d "{\"tag_name\":\"$tag\",\"name\":\"$tag\",\"body\":\"mirrored by gitee-sync (referenced assets)\",\"target_commitish\":\"main\",\"release_status\":\"latest\"}")"
-    if [[ ! "$code" =~ ^2 ]] && ! grep -q '409\|already exists' "$WORK/old-create-resp.json"; then
-      echo "::error::创建 GitCode release $tag 失败 (HTTP $code)"; cat "$WORK/old-create-resp.json"; exit 1
+    if ! grep -Fxq "$tag" "$WORK/gc-tags.txt"; then
+      code="$(curl -sS --retry 3 --retry-all-errors --config "$(curlrc "/repos/$GITCODE_OWNER/$GITCODE_REPO/releases")" \
+        -o "$WORK/old-create-resp.json" -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+        -d "{\"tag_name\":\"$tag\",\"name\":\"$tag\",\"body\":\"mirrored by gitee-sync (referenced assets)\",\"target_commitish\":\"main\",\"release_status\":\"latest\"}")"
+      if [[ ! "$code" =~ ^2 ]] && ! grep -q '409\|already exists' "$WORK/old-create-resp.json"; then
+        echo "::error::创建 GitCode release $tag 失败 (HTTP $code)"; cat "$WORK/old-create-resp.json"; exit 1
+      fi
+      echo "$tag" >> "$WORK/gc-tags.txt"
     fi
-    curl -sS --retry 3 -f --config "$(curlrc "/repos/$GITCODE_OWNER/$GITCODE_REPO/releases/tags/$ttag")" > "$WORK/old-rel.json"
-    if jq -r '.assets[]?.name' "$WORK/old-rel.json" | grep -Fxq "$file"; then echo "   已存在，跳过"; continue; fi
     gh release download "$tag" --repo "$UPSTREAM_REPO" --pattern "$file" --dir "$WORK/assets" --clobber
     curl -sS --retry 3 -f --config "$(curlrc "/repos/$GITCODE_OWNER/$GITCODE_REPO/releases/$ttag/upload_url?file_name=$(urlencode "$file")")" > "$WORK/up.json"
     jq -r '.headers | to_entries[] | "header = \"\(.key): \(.value)\"" ' "$WORK/up.json" > "$WORK/put.rc"
@@ -122,6 +131,7 @@ mirror_referenced() {  # $1 = feed 文件
       -o "$WORK/up-resp" -w '%{http_code}' -X PUT --upload-file "$WORK/assets/$file" "$(jq -r '.url' "$WORK/up.json")")"
     [[ "$code" =~ ^2 ]] || { echo "::error::上传 $tag/$file 失败 (HTTP $code)"; cat "$WORK/up-resp"; exit 1; }
     rm -f "$WORK/assets/$file"
+    echo "$tag/$file" >> "$WORK/gc-have.txt"
   done <<< "$pairs"
 }
 
