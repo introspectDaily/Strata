@@ -1,0 +1,60 @@
+name: gitee-sync
+
+# 把上游 release 镜像到 GitCode，并自动提交 feed / 版本号的更新。
+# 注意：GitHub 的 schedule 触发只会跑默认分支上的 workflow，本文件在 gitee_sync 分支，
+# 所以定时同步不可用；触发方式为 push 到 gitee_sync 和手动 workflow_dispatch。
+# 需要手动同步时：Actions → gitee-sync → Run workflow（可填 tag，留空 = 上游最新）。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "上游 release tag（留空 = 最新）"
+        required: false
+        type: string
+  push:
+    branches: [gitee_sync]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitee-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gitee_sync
+
+      - name: Mirror releases to GitCode
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITCODE_TOKEN: ${{ secrets.GITCODE_API_TOKEN }}
+          GITEE_FEED_SIGNING_KEY: ${{ secrets.GITEE_FEED_SIGNING_KEY }}
+          GITCODE_RELEASE_TAG: ${{ inputs.tag }}
+        run: bash scripts/gitee-sync/sync.sh
+
+      - name: Commit feed / pin / state
+        run: |
+          git config user.name "gitee-sync"
+          git config user.email "gitee-sync@users.noreply.github.com"
+          git add gitee-feed scripts/gitee-sync/state.json \
+            tools/packaging/install.sh tools/packaging/install.ps1 tools/packaging/make_local_feed.py
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(gitee-sync): update mirrored feed and release pin"
+            git push origin HEAD:gitee_sync
+          else
+            echo "no changes to commit"
+          fi
+
+      - name: Mirror branch to GitCode
+        env:
+          GITCODE_TOKEN: ${{ secrets.GITCODE_API_TOKEN }}
+        run: |
+          git remote add gitcode "https://oauth2:${GITCODE_TOKEN}@gitcode.com/introspectDaily/Strata.git"
+          git push gitcode HEAD:gitee_sync
+          git push gitcode HEAD:main

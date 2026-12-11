@@ -52,9 +52,12 @@ class Scripts(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_the_built_in_address_is_the_default_feed(self):
-        """install.sh / install.ps1 and `strata update` use the same GitHub Releases folder; STRATA_FEED stays an override."""
+        """gitee_sync: install.sh / install.ps1 bake a pinned GitCode release folder; `strata update` reads the
+        stable gitee-feed raw address. They differ on purpose (the feed URL never changes; the installer pin is
+        advanced by the gitee-sync CI). STRATA_FEED stays an override for both."""
         from strata_cli import update_cmd
-        self.assertEqual(update_cmd.DEFAULT_FEED, mlf.RELEASE_FEED + "/strata-feed.json")
+        self.assertTrue(mlf.RELEASE_FEED.startswith("https://gitcode.com/introspectDaily/Strata/releases/download/"), mlf.RELEASE_FEED)
+        self.assertEqual(update_cmd.DEFAULT_FEED, "https://raw.gitcode.com/introspectDaily/Strata/raw/gitee_sync/gitee-feed/strata-feed.json")
         self.assertIn(":-" + mlf.RELEASE_FEED + "}", (ROOT.parent / "tools" / "packaging" / "install.sh").read_text(encoding="utf-8"))
         self.assertIn("$env:STRATA_FEED", (ROOT.parent / "tools" / "packaging" / "install.ps1").read_text(encoding="utf-8"))
 
