@@ -1,10 +1,14 @@
 name: gitee-sync
 
 # 把上游 release 镜像到 GitCode，并自动提交 feed / 版本号的更新。
-# 注意：GitHub 的 schedule 触发只会跑默认分支上的 workflow，本文件在 gitee_sync 分支，
-# 所以定时同步不可用；触发方式为 push 到 gitee_sync 和手动 workflow_dispatch。
-# 需要手动同步时：Actions → gitee-sync → Run workflow（可填 tag，留空 = 上游最新）。
+# 触发方式：
+#   - schedule：每天定时。GitHub 的 schedule 只跑默认分支上的 workflow，
+#     所以 fork 的默认分支设成了 gitee_sync；main 仍是上游的纯镜像。
+#   - workflow_dispatch：手动触发（可填 tag，留空 = 上游最新）。
+#   - push 到 gitee_sync。
 on:
+  schedule:
+    - cron: "23 19 * * *" # 每天 03:23 (UTC+8)
   workflow_dispatch:
     inputs:
       tag:
@@ -32,6 +36,20 @@ jobs:
           # fetch-depth: 0 是必需的：默认的 depth=1 生成 shallow 仓库，
           # 推到 GitCode 时会被拒（"shallow update not allowed"）。
           fetch-depth: 0
+
+      # 先把 fork 的 main 快进到上游最新，后面推给 GitCode 的 main 才有意义。
+      # 走 git 而不是 merge-upstream API：快进不了就告警跳过，不让整轮失败。
+      - name: Fast-forward fork main from upstream
+        run: |
+          git fetch --no-tags https://github.com/Niko1221/Strata.git \
+            '+refs/heads/main:refs/remotes/upstream/main'
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main'
+          if git merge-base --is-ancestor refs/remotes/origin/main refs/remotes/upstream/main; then
+            git push origin refs/remotes/upstream/main:refs/heads/main \
+              || echo "::warning::fork main 未能快进（可能有独立提交或分支保护）"
+          else
+            echo "::warning::fork main 有上游没有的提交，跳过快进"
+          fi
 
       - name: Mirror releases to GitCode
         env:
@@ -65,6 +83,7 @@ jobs:
           export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0
           git remote add gitcode https://gitcode.com/introspectDaily/Strata.git
           git fetch gitcode gitee_sync main || true
+          git fetch origin '+refs/heads/main:refs/remotes/origin/main'
           git push gitcode HEAD:gitee_sync
           # main 只是顺手镜像；GitCode 侧若已有独立提交则跳过，不让整轮失败
           git push gitcode refs/remotes/origin/main:main \

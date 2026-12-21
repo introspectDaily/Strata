@@ -8,8 +8,12 @@
 ## 它做什么
 
 由 [`.github/workflows/gitee-sync.yml`](../../.github/workflows/gitee-sync.yml) 驱动
-（push 到 `gitee_sync` 分支或手动触发；GitHub 的 schedule 不跑非默认分支，故无定时）：
+（每天定时 `schedule`、push 到 `gitee_sync` 分支，或手动 `workflow_dispatch`）。
+GitHub 的 `schedule` 只跑**默认分支**上的 workflow，所以 fork 的默认分支设成了
+`gitee_sync`；`main` 保持与上游逐字节一致（不影响向上游提 PR）。
 
+0. **快进 fork 的 `main`**：把 `Niko1221/Strata:main` 快进推到 fork 的 `main`；
+   快进不了（fork 有独立提交或有分支保护）就告警跳过，不影响后面的同步。
 1. **镜像 release 资产**：上游每个 release 的全部附件（安装包、引擎包、control 包、feed 等）
    逐个下载后经 GitCode API 上传到对应 tag 的 release，已存在的跳过。另外 feed 里引用的
    **旧 tag 资产**（历史引擎/模型包）也按引用逐个补镜像，不整包同步旧 release。
