@@ -26,7 +26,7 @@ function Die([string]$msg) { [Console]::Error.WriteLine("strata installer: $msg"
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch { }
 try { if ([Net.WebRequest]::DefaultWebProxy) { [Net.WebRequest]::DefaultWebProxy.Credentials = [Net.CredentialCache]::DefaultNetworkCredentials } } catch { }
 
-$feed = if ($env:STRATA_FEED) { $env:STRATA_FEED } else { 'https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.29' }
+$feed = if ($env:STRATA_FEED) { $env:STRATA_FEED } else { 'https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.37' }
 $feed = $feed.TrimEnd('/')
 $feedHost = try { ([Uri]$feed).Host } catch { '' }
 if (-not $feedHost) { $feedHost = $feed }

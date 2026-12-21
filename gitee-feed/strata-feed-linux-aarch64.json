@@ -5,14 +5,14 @@
       {
         "entry": "strata.py",
         "format": "tar.gz",
-        "installed_bytes": 276543259,
+        "installed_bytes": 278250766,
         "platform": "linux-aarch64",
-        "sha256": "fb5e57d9274defe7e565dd8b5f84c2614844e1bee30a9429e7761795526859bb",
-        "size": 80234932,
-        "url": "strata-control-0.1.77-linux-aarch64.tar.gz"
+        "sha256": "8f15108110dfd85ca5fbe0195b8eccaacae1013ad9cf8e1e1f25c77c380076fe",
+        "size": 80604954,
+        "url": "strata-control-0.1.89-linux-aarch64.tar.gz"
       }
     ],
-    "version": "0.1.77"
+    "version": "0.1.89"
   },
   "drafters": {
     "packages": [
@@ -80,29 +80,29 @@
           "compute_121"
         ],
         "backend": "cuda",
-        "build_id": "release-0.1.73-cuda13-13.0-aarch64-5fc48465d8f7",
+        "build_id": "release-0.1.83-cuda13-13.0-aarch64-158d71b461b2",
         "format": "tar.gz",
-        "installed_bytes": 762201045,
-        "manifest_sha256": "c3773f4ade7ec4a6daea175d4773d71f09f497d2e0656a877a0bcec38923538b",
+        "installed_bytes": 777134651,
+        "manifest_sha256": "bbf833cee1dba6f8e699f9653a755e02d4ba9800e92b7e1d3340fd0bb720a4f9",
         "min_driver": {
           "nvidia": "580.65"
         },
         "min_runtime": null,
         "notes": "",
         "platform": "linux-aarch64",
-        "sha256": "a2fb03996e0b85e6b3dcf0f4e237c2308154a5a78faf730b33844385be1ec40d",
-        "size": 584609119,
-        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.25/strata-engine-0.1.73-linux-aarch64-cuda-cuda13.tar.gz",
+        "sha256": "771e22425334e1a06d560f6d0ea2a1f6a5e17db17b3e8c7bf2d9307bc22163c8",
+        "size": 592184379,
+        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.33/strata-engine-0.1.83-linux-aarch64-cuda-cuda13.tar.gz",
         "variant": "cuda13",
-        "version": "0.1.73"
+        "version": "0.1.83"
       }
     ]
   },
   "expires_at": null,
   "feed": "strata-updates",
-  "generated_at": "2026-12-08T05:37:48Z",
+  "generated_at": "2026-12-21T17:43:20Z",
   "schema_version": 1,
-  "sequence": 146,
+  "sequence": 155,
   "shape_engines": {
     "packages": [
       {
@@ -111,22 +111,22 @@
           "compute_121"
         ],
         "backend": "cuda",
-        "build_id": "release-0.1.67-cuda13-13.0-aarch64-4da72cca05cc",
+        "build_id": "release-0.1.83-cuda13-13.0-aarch64-158d71b461b2",
         "format": "tar.gz",
-        "installed_bytes": 706337267,
-        "manifest_sha256": "c5f01936d58f20577073217db140471587a696b8835a2f0d7a522f017ac67ce1",
+        "installed_bytes": 706545350,
+        "manifest_sha256": "a45f10a93d8078b7f6c84e6c25f129ecc818d6c0074377554f0e73ee9b00f438",
         "min_driver": {
           "nvidia": "580.65"
         },
         "min_runtime": null,
         "notes": "",
         "platform": "linux-aarch64",
-        "sha256": "ffd16155b7d2be38d9a7c2b99ea539f72a0dcfee0049d788c81953de096c6210",
+        "sha256": "0066022eb6d64f961cee4fa0ee13417cefea22aa436cb39d50dfb5c3d3df6f73",
         "shape": "hy4",
-        "size": 552969111,
-        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.21/strata-hy4-0.1.67-linux-aarch64-cuda-cuda13.tar.gz",
+        "size": 553083865,
+        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.33/strata-hy4-0.1.83-linux-aarch64-cuda-cuda13.tar.gz",
         "variant": "cuda13",
-        "version": "0.1.67"
+        "version": "0.1.83"
       },
       {
         "archs": [
@@ -134,49 +134,22 @@
           "compute_121"
         ],
         "backend": "cuda",
-        "build_id": "5fc48465d-cuda13-13.0.3-aarch64",
+        "build_id": "release-0.1.83-inkling-cuda13-13.0-aarch64-158d71b461b2",
         "format": "tar.gz",
-        "installed_bytes": 701772507,
-        "manifest_sha256": "7ef9b21b8d4b9e445f4fe72c580224d23b3ce25e46648f8531cfdb70441387e3",
+        "installed_bytes": 709890488,
+        "manifest_sha256": "41263377e2ba6dfbd1a1300536c455b3142bbead5db1484055d6e24480ddeade",
         "min_driver": {
           "nvidia": "580.65"
         },
         "min_runtime": null,
         "notes": "",
         "platform": "linux-aarch64",
-        "sha256": "2219da3fea2c41d72d721ff148ac1d555a6f1dffd005b6abd071435263b0d23b",
+        "sha256": "15663ab5e4ae177926e5e2ca18cf3fcd167a92096caa7bcd6a9c78e73669f3b9",
         "shape": "inkling2",
-        "size": 547256390,
-        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.25/strata-inkling-0.1.73-linux-aarch64-cuda-cuda13.tar.gz",
+        "size": 555407291,
+        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.33/strata-inkling-0.1.83-linux-aarch64-cuda-cuda13.tar.gz",
         "variant": "cuda13",
-        "version": "0.1.73"
-      },
-      {
-        "archs": [
-          "sm_75",
-          "sm_80",
-          "sm_86",
-          "sm_89",
-          "sm_120",
-          "compute_120"
-        ],
-        "backend": "cuda",
-        "build_id": "release-0.1.73-ling32-cuda13-13.0",
-        "format": "tar.gz",
-        "installed_bytes": 109325152,
-        "manifest_sha256": "0e60d467291624fb9705ba18d0e8bb1b3062060287e14d1105c45f170df7b95f",
-        "min_driver": {
-          "nvidia": "580.65"
-        },
-        "min_runtime": null,
-        "notes": "",
-        "platform": "linux-aarch64",
-        "sha256": "32d8eee31e47a2c39f9fd2b2bc40a84d6f997ef7f44173f994af6b1d7536a014",
-        "shape": "ling32",
-        "size": 53828884,
-        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.25/strata-ling32-0.1.73-linux-aarch64-cuda-cuda13.tar.gz",
-        "variant": "cuda13",
-        "version": "0.1.73"
+        "version": "0.1.83"
       },
       {
         "archs": [
@@ -184,22 +157,99 @@
           "compute_121"
         ],
         "backend": "cuda",
-        "build_id": "release-0.1.77-cuda13-13.0-aarch64-84b1e8307f54",
+        "build_id": "release-0.1.83-ling32-cuda13-13.0",
         "format": "tar.gz",
-        "installed_bytes": 862168956,
-        "manifest_sha256": "3384cfe007f63f780dc98e0c9a8dfc9e572a3e63f71459c4fb377b88677888f4",
+        "installed_bytes": 29305695,
+        "manifest_sha256": "423302a6e10e4f4b38cb096bd1436e6e70d8693031e7302d35595413d2c1951a",
         "min_driver": {
           "nvidia": "580.65"
         },
         "min_runtime": null,
         "notes": "",
         "platform": "linux-aarch64",
-        "sha256": "8124785cbd125dd7f85df0410669c94ecb4c3be1abdd0faf41a3a7936a57f9cb",
-        "shape": "q4_lite",
-        "size": 629248138,
-        "url": "strata-q4-lite-0.1.77-linux-aarch64-cuda-cuda13.tar.gz",
+        "sha256": "de3c1303fb86aa530e0f41b0771b78198eecf3110ef6ab6fef9e5a76f3349406",
+        "shape": "ling32",
+        "size": 16208874,
+        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.33/strata-ling32-0.1.83-linux-aarch64-cuda-cuda13.tar.gz",
         "variant": "cuda13",
-        "version": "0.1.77"
+        "version": "0.1.83"
+      },
+      {
+        "archs": [
+          "sm_121",
+          "compute_121"
+        ],
+        "backend": "cuda",
+        "build_id": "5e99cab09dee+cuda13.0-aarch64",
+        "format": "tar.gz",
+        "installed_bytes": 720168864,
+        "manifest_sha256": "d8e4d2591557d8fcb614b7528cf0506c38053ca1c9c29e42c2efec32362e3646",
+        "min_driver": {
+          "nvidia": "580.65"
+        },
+        "min_runtime": null,
+        "notes": "",
+        "platform": "linux-aarch64",
+        "sha256": "6c9b5509bfc5c191d5ffd9006eefae780d7b23d64115a34fd3ef4806165be4c4",
+        "shape": "nemochonk",
+        "size": 564564400,
+        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.36/strata-nemochonk-0.1.88-linux-aarch64-cuda-cuda13.tar.gz",
+        "variant": "cuda13",
+        "version": "0.1.88"
+      },
+      {
+        "archs": [
+          "sm_121",
+          "compute_121"
+        ],
+        "backend": "cuda",
+        "build_id": "release-0.1.79-cuda13-13.0-aarch64-bda530469671",
+        "features": [
+          "strata_on_main"
+        ],
+        "format": "tar.gz",
+        "installed_bytes": 880879206,
+        "manifest_sha256": "0b5edb297e9989baaf400159d309fdb7055c51f4b7f6403cd8dce9874858327e",
+        "min_driver": {
+          "nvidia": "580.65"
+        },
+        "min_runtime": null,
+        "notes": "",
+        "platform": "linux-aarch64",
+        "sha256": "4780696cdd016ce771fd4dd858f92e8cb692587be5b2b1600dbf82514417da6f",
+        "shape": "q4_lite",
+        "size": 643181692,
+        "url": "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.30/strata-q4-lite-0.1.79-linux-aarch64-cuda-cuda13.tar.gz",
+        "variant": "cuda13",
+        "version": "0.1.79"
+      },
+      {
+        "archs": [
+          "sm_121",
+          "compute_121"
+        ],
+        "backend": "cuda",
+        "build_id": "release-0.1.89-cuda13-13.0-aarch64-eeafb7efee3c",
+        "features": [
+          "strata_on_main",
+          "strata_q4s_tier",
+          "strata_spec_long_ctx"
+        ],
+        "format": "tar.gz",
+        "installed_bytes": 808262377,
+        "manifest_sha256": "146dd33ad27e4d3ebd819b6c8dc777ffa9f12ee4e0b4de44297644b3d26bad02",
+        "min_driver": {
+          "nvidia": "580.65"
+        },
+        "min_runtime": "0.1.81",
+        "notes": "",
+        "platform": "linux-aarch64",
+        "sha256": "dfaa01f80647d85b20d53257188d3fe7b213f460fdf25916fcfe2ba44dd3331d",
+        "shape": "q4_lite",
+        "size": 605860118,
+        "url": "strata-q4-lite-0.1.89-linux-aarch64-cuda-cuda13.tar.gz",
+        "variant": "cuda13",
+        "version": "0.1.89"
       }
     ]
   }
