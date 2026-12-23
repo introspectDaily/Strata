@@ -21,7 +21,7 @@
 # STRATA_INSTALL_TEST_TRUST=1 (a test feed: also fetch <feed>/test-trust.json and trust only that key for the check in step 4).
 set -eu
 
-FEED="${STRATA_FEED:-https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.37}"
+FEED="${STRATA_FEED:-https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.40}"
 FEED="${FEED%/}"
 DATA_DIR="${STRATA_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/strata}"
 BIN_DIR="${STRATA_BIN_DIR:-$HOME/.local/bin}"

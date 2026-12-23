@@ -30,7 +30,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / "terminal"          # the Terminal's source tree: the same layout as the archive
-RELEASE_FEED = "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.37"      # the address built into install.sh / install.ps1; a local feed bakes its own in its place (the gitee-sync CI keeps this pin at the newest mirrored release)
+RELEASE_FEED = "https://gitcode.com/introspectDaily/Strata/releases/download/v0.2.40"      # the address built into install.sh / install.ps1; a local feed bakes its own in its place (the gitee-sync CI keeps this pin at the newest mirrored release)
 sys.path.insert(0, str(REPO / "tools" / "packaging"))
 sys.path.insert(0, str(ROOT))
 
